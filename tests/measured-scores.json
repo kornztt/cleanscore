@@ -1,0 +1,38 @@
+{
+  "sample-grades.csv": {
+    "total": 86.3,
+    "issues": 13,
+    "dimensions": {
+      "completeness": 86.7,
+      "uniqueness": 93.3,
+      "consistency": 60,
+      "validity": 86.7,
+      "accuracy": 96.4,
+      "conformance": 100
+    }
+  },
+  "sample-survey.csv": {
+    "total": 87.3,
+    "issues": 11,
+    "dimensions": {
+      "completeness": 73.3,
+      "uniqueness": 93.3,
+      "consistency": 80,
+      "validity": 93.3,
+      "accuracy": 96.7,
+      "conformance": 100
+    }
+  },
+  "sample-sales.csv": {
+    "total": 92.2,
+    "issues": 11,
+    "dimensions": {
+      "completeness": 93.8,
+      "uniqueness": 93.8,
+      "consistency": 100,
+      "validity": 81.3,
+      "accuracy": 87.1,
+      "conformance": 100
+    }
+  }
+}

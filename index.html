@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleanScore — Know if your CSV is trustworthy in 30 seconds</title>
+<meta name="description" content="Upload any CSV and get a 0–100 data-quality report in your browser. No upload, no sign-up, no server.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>CleanScore</h1>
+    <p class="tagline" data-i18n="tagline">Know if your CSV is trustworthy in 30 seconds.</p>
+    <p class="privacy" data-i18n="privacy">Privacy first: your file never leaves your browser. No upload, no sign-up, no server.</p>
+    <div class="lang"><button data-lang="en">English</button> <button data-lang="zh">中文</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a CSV file">
+    <p data-i18n="drop">Drop a .csv file here, or</p>
+    <button type="button" data-i18n="browse">Choose a file</button>
+    <input type="file" id="fileInput" accept=".csv,text/csv" hidden>
+    <p class="hint">Max 5 MB / 20,000 rows. Files are parsed locally — nothing is uploaded.</p>
+  </section>
+  <section class="samples">
+    <p data-i18n="sample">Or try a sample:</p>
+    <button data-sample="sample-grades.csv">Grades — class scores</button>
+    <button data-sample="sample-survey.csv">Survey — course feedback</button>
+    <button data-sample="sample-sales.csv">Sales — shop orders</button>
+  </section>
+  <p id="status" role="status"></p>
+
+  <section id="results" hidden>
+    <p id="fileMeta"></p>
+    <div class="score-card">
+      <div><span data-i18n="score">Data quality score</span><div id="totalScore" class="big">–</div><div id="verdict"></div></div>
+      <div class="bar big-bar"><div id="totalBar"></div></div>
+    </div>
+    <div id="dims" class="dims"></div>
+
+    <div id="compare" class="compare" hidden>
+      <h2>Before vs after fixes</h2>
+      <p><span data-i18n="before">Before</span>: <b id="beforeScore"></b> · <span id="beforeIssues"></span></p>
+      <div class="bar"><div id="compareBarBefore"></div></div>
+      <p><span data-i18n="after">After</span>: <b id="afterScore"></b> · <span id="afterIssues"></span></p>
+      <div class="bar"><div id="compareBarAfter"></div></div>
+    </div>
+
+    <h2><span id="issueCount"></span></h2>
+    <p class="hint">Click an issue to jump to its row. Red = error, yellow = warning.</p>
+    <ul id="issueList" class="issues"></ul>
+
+    <h2>Fixes</h2>
+    <div id="fixPanel"></div>
+    <div class="actions">
+      <button id="applyFixes" data-i18n="applyFixes">Apply selected fixes</button>
+      <button id="downloadClean" data-i18n="downloadClean">Download clean CSV</button>
+      <button id="downloadReport" data-i18n="downloadReport">Download report (.md)</button>
+    </div>
+
+    <h2>Custom rules</h2>
+    <p class="hint">Add your own rule for a column, then re-run the check. Example: scores must be 0–100, or student IDs must be 10 digits.</p>
+    <div class="rules">
+      <select id="ruleColumn"></select>
+      <select id="ruleType"><option value="range">Range (number)</option><option value="pattern">Pattern (regex)</option></select>
+      <input id="ruleMin" type="number" placeholder="min" aria-label="min">
+      <input id="ruleMax" type="number" placeholder="max" aria-label="max">
+      <input id="rulePattern" type="text" placeholder="e.g. ^\d{10}$" aria-label="pattern">
+      <button id="addRule" data-i18n="addRule">Add rule</button>
+    </div>
+    <ul id="ruleList"></ul>
+
+    <h2>Data preview</h2>
+    <button id="toggleProblems" data-i18n="showProblems">Problems only</button>
+    <div id="preview" class="preview"></div>
+  </section>
+
+  <section class="how">
+    <h2>How scoring works</h2>
+    <p>Six dimensions, weighted and fully public — see the README for the exact rules. Same file, same score, every time. No AI is used for scoring.</p>
+    <ul>
+      <li>Completeness 25% — missing values (blank, NULL, N/A, —)</li>
+      <li>Uniqueness 20% — duplicate rows and duplicate keys</li>
+      <li>Consistency 15% — one meaning, many spellings (male / M / 男)</li>
+      <li>Validity 20% — wrong types, unparsable dates, out-of-range values</li>
+      <li>Accuracy 10% — outliers by the IQR rule (Q1 − 1.5×IQR, Q3 + 1.5×IQR)</li>
+      <li>Conformance 10% — bad column names, empty rows and columns</li>
+    </ul>
+    <p>Scores: ≥90 ready to use · 70–89 usable after minor fixes · 50–69 needs cleaning · &lt;50 clean first, analyse later.</p>
+  </section>
+</main>
+<footer class="wrap"><p>CleanScore — built for Arbiter Hacks V1 (General track). Open source, MIT licence. Your file never leaves your browser.</p></footer>
+<script src="js/parser.js"></script>
+<script src="js/scorer.js"></script>
+<script src="js/fixer.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

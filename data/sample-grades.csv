@@ -1,0 +1,16 @@
+student_id,name,gender,score,submit_date
+20260101,Alice Chen,female,88,2026-11-02
+20260102,Bob Wang,M,76,2026-11-03
+20260103,Carol Li,F,92,2026-11-04
+20260104,David Zhou,male,,2026-11-05
+20260105,Eva Liu,female,150,2026-11-06
+20260102,Bob Wang,M,76,2026-11-03
+20260107,Frank Wu,男,64,2026/11/07
+20260108,Grace Ho,Female,N/A,2026-11-08
+20260109,Henry Ma,male,81,2026-11-09
+20260110,Ivy Sun,female,95,2026-11-10
+20260111,Jack Lin, male ,58,2026-11-11
+20260112,Karen Xu,F,73,2026-11-12
+20260113,Leo Zhang,male,120,2026-11-13
+20260114,Mia Gu,female,89,2026-11-14
+20260115,Noah He,male,45,2026-11-15

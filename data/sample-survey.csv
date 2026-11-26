@@ -1,0 +1,16 @@
+response_id,age,satisfied,feedback_date,comment
+1,21,yes,2026-10-01,Great course
+2,22,Yes,2026-10-02,
+3,19,no,2026-10-02,Too fast
+4,20,YES,2026-10-03,Good
+5,23,1,2026-10-04,Very helpful
+6,21,yes,2026-10-05,
+7,200,no,2026-10-05,Confusing
+8,22,yes,Jan 5,Loved it
+9,20,no,2026-10-07,More examples please
+10,21,yes,2026-10-08,Great course
+10,21,yes,2026-10-08,Great course
+12,19,yes,2026-10-09,
+13,22,N/A,2026-10-10,Okay
+14,21,yes,2026-10-11,Excellent
+15,24,no,2026-10-12,Too much homework
